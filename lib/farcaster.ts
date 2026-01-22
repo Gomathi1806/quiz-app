@@ -91,7 +91,7 @@ export function useFarcasterFrame() {
               ctx = await sdk.context;
             } else if (typeof sdk.context === 'function') {
               // Function that returns context
-              const result = sdk.context();
+              const result = (sdk.context as any)();
               ctx = result instanceof Promise ? await result : result;
             }
           }
