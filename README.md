@@ -16,9 +16,6 @@ A Farcaster Mini App for creating and sharing DeFi safety quizzes. Built for [ne
 
 ## 🚀 Quick Deploy to Vercel
 
-### Step 1: Deploy to Vercel
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/YOUR_USERNAME/newsie-quiz-app)
 
 Or manually:
 
@@ -75,67 +72,7 @@ npm run dev
 # Open http://localhost:3000
 ```
 
-## 📁 Project Structure
 
-```
-newsie-quiz-app/
-├── app/
-│   ├── api/
-│   │   ├── quiz/
-│   │   │   ├── route.ts      # Quiz CRUD API
-│   │   │   ├── image/
-│   │   │   │   └── route.tsx # OG image generation
-│   │   │   └── frame/
-│   │   │       └── route.ts  # Frame POST handler
-│   │   └── vote/
-│   │       └── route.ts      # Vote submission API
-│   ├── quiz/
-│   │   └── [id]/
-│   │       ├── page.tsx      # Quiz display page
-│   │       └── QuizVoter.tsx # Voting component
-│   ├── globals.css
-│   ├── layout.tsx
-│   └── page.tsx              # Main app (create/browse)
-├── lib/
-│   ├── db.ts                 # Database utilities (Vercel KV)
-│   ├── farcaster.ts          # Farcaster SDK utilities
-│   └── types.ts              # TypeScript types
-├── public/
-│   └── og-image.png          # Default OG image
-└── package.json
-```
-
-## 🎨 Customization
-
-### Branding
-
-Edit `tailwind.config.js` to change colors:
-
-```js
-colors: {
-  primary: {
-    // Your brand colors
-    500: '#a855f7',
-    600: '#9333ea',
-  },
-}
-```
-
-### Categories
-
-Edit `app/page.tsx` to add/modify quiz categories:
-
-```tsx
-<option value="your-category">Your Category</option>
-```
-
-### Default Duration
-
-Edit the `duration` state in `app/page.tsx`:
-
-```tsx
-const [duration, setDuration] = useState(24); // hours
-```
 
 ## 📱 Using the Quiz App
 
@@ -168,89 +105,6 @@ After creating a quiz:
 
 ### Create Quiz
 ```
-POST /api/quiz
-{
-  "question": "What is impermanent loss?",
-  "options": [
-    { "text": "Option A", "color": "blue", "isCorrect": true },
-    { "text": "Option B", "color": "green" }
-  ],
-  "duration": 24,
-  "category": "impermanent-loss",
-  "difficulty": "medium",
-  "explanation": "Explanation text...",
-  "creatorFid": 12345,
-  "creatorUsername": "username"
-}
-```
-
-### Get Quiz
-```
-GET /api/quiz?id=QUIZ_ID
-```
-
-### Submit Vote
-```
-POST /api/vote
-{
-  "quizId": "QUIZ_ID",
-  "optionId": "OPTION_ID",
-  "voterFid": 12345
-}
-```
-
-### Get User's Quizzes
-```
-GET /api/quiz?fid=12345
-```
-
-### Get Recent Quizzes
-```
-GET /api/quiz?recent=true&limit=20
-```
-
-## 🤝 Integration with Newsie.tech
-
-This quiz app is designed to work with [newsie.tech](https://newsie.tech) DeFi safety platform:
-
-- Use quiz results to drive traffic to newsie.tech
-- Link explanations to relevant newsie.tech tools
-- Categories align with newsie.tech features:
-  - Impermanent Loss → IL Calculator
-  - Security → Safety Checker
-  - Yield Farming → Safe Yield finder
-
-## 📊 Analytics & Growth
-
-### Track These Metrics
-
-- Quizzes created per day
-- Votes per quiz
-- Correct answer rate
-- Most popular categories
-- User retention
-
-### Growth Strategies
-
-1. **Daily Quiz Series** - Post one quiz per day
-2. **Leaderboards** - Track top scorers weekly
-3. **Channel Targeting** - Post in /defi, /base, /crypto
-4. **Engagement** - Reply to all quiz responses
-
-## 🐛 Troubleshooting
-
-### "Quiz not found" error
-- Check if the quiz ID exists in your KV database
-- Verify KV connection credentials
-
-### Frame not rendering
-- Ensure `NEXT_PUBLIC_APP_URL` is set correctly
-- Check Frame meta tags in page source
-- Validate with Farcaster Frame debugger
-
-### Votes not saving
-- Check Vercel KV connection
-- Verify user FID is being passed correctly
 
 ## 📄 License
 
