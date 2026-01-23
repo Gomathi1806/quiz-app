@@ -30,16 +30,7 @@ const nextConfig = {
       },
     ];
   },
-  // Farcaster Hosted Manifest Redirect
-  async redirects() {
-    return [
-      {
-        source: '/.well-known/farcaster.json',
-        destination: 'https://api.farcaster.xyz/miniapps/hosted-manifest/019bea75-ad6f-062f-4432-d92db66bf379',
-        permanent: false,
-      },
-    ];
-  },
+  // NO redirects - using self-hosted farcaster.json
 };
 
 module.exports = nextConfig;
