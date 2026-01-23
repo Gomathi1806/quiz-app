@@ -2,13 +2,11 @@ import { NextResponse } from 'next/server';
 
 export async function GET() {
   const manifest = {
-    {
-  "accountAssociation": {
-    "header": "eyJmaWQiOjkyNzgwNCwidHlwZSI6ImN1c3RvZHkiLCJrZXkiOiIweEUzMDVlQjFiYzI2ZDcwN2I4NzE1YzMwOTBBZTk3NUFCMWY1MERhOTAifQ",
-    "payload": "eyJkb21haW4iOiJxdWl6LWFwcC03ZzlwLnZlcmNlbC5hcHAifQ",
-    "signature": "aIp4A9q49NzH32y2K42gQxrv5G7CEhh25FIH6RMnavFvz+Rcik82mEHpA+8BNZ4P4fYb2uDkPNRFNfdG0vH1bRw="
-  }
-}
+    accountAssociation: {
+  header: "eyJmaWQi0jkyNzgwNCwidHlwZSI6ImN1c3RvZHkiLCJrZXkiOiIweC4uLiJ9",  // ← Your FULL header
+  payload: "eyJkb21haW4iOiJxdWl6LWFwcC03ZzlwLnZlcmNlbC5hcHAifQ",           // ← Your FULL payload  
+  signature: "aIp4A9q49NzH32y2K42gQxr..."                                   // ← Your FULL signature
+};
     frame: {
       version: "1",
       name: "Newsie DeFi Quiz",
