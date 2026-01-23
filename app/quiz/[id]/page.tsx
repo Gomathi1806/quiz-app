@@ -5,15 +5,13 @@ interface Props {
   params: { id: string };
 }
 
-// Generate Frame metadata for sharing
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 
-                  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'http://localhost:3000');
+  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://quiz-app-7g9p.vercel.app';
   
-  // Fetch quiz data for metadata
   let title = 'Newsie DeFi Quiz';
   let description = 'Test your DeFi knowledge!';
   let question = 'DeFi Quiz';
+  let options = '';
   let votes = '0';
   
   try {
@@ -21,20 +19,39 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       cache: 'no-store',
     });
     const data = await res.json();
+    
     if (data.success && data.data) {
       title = data.data.question.slice(0, 60);
       description = `Vote now! ${data.data.totalVotes} votes so far.`;
       question = data.data.question;
       votes = String(data.data.totalVotes || 0);
+      
+      if (data.data.options && data.data.options.length > 0) {
+        options = data.data.options.map((opt: any) => opt.text).join('|');
+      }
     }
   } catch (e) {
     console.error('Failed to fetch quiz for metadata:', e);
   }
 
-  // Pass question to image generator via URL params
   const encodedQuestion = encodeURIComponent(question.slice(0, 150));
-  const frameImageUrl = `${baseUrl}/api/quiz/image?id=${params.id}&q=${encodedQuestion}&votes=${votes}`;
-  const framePostUrl = `${baseUrl}/api/quiz/frame?id=${params.id}`;
+  const encodedOptions = encodeURIComponent(options);
+  const imageUrl = `${baseUrl}/api/quiz/image?q=${encodedQuestion}&options=${encodedOptions}&votes=${votes}`;
+
+  const miniAppEmbed = {
+    version: "1",
+    imageUrl: imageUrl,
+    button: {
+      title: "Take Quiz",
+      action: {
+        type: "launch_frame",
+        name: "Newsie DeFi Quiz",
+        url: `${baseUrl}/quiz/${params.id}`,
+        splashImageUrl: `${baseUrl}/splash.png`,
+        splashBackgroundColor: "#1a1a2e"
+      }
+    }
+  };
 
   return {
     title,
@@ -42,18 +59,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title,
       description,
-      images: [frameImageUrl],
+      images: [imageUrl],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: [imageUrl],
     },
     other: {
-      // Farcaster Frame v2 metadata
-      'fc:frame': 'vNext',
-      'fc:frame:image': frameImageUrl,
-      'fc:frame:image:aspect_ratio': '1.91:1',
-      'fc:frame:post_url': framePostUrl,
-      'fc:frame:button:1': '🔵 A',
-      'fc:frame:button:2': '🟢 B',
-      'fc:frame:button:3': '🟡 C',
-      'fc:frame:button:4': '🔴 D',
+      'fc:miniapp': JSON.stringify(miniAppEmbed),
     },
   };
 }
